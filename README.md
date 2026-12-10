@@ -2,7 +2,7 @@
 
 ¿Cuánto recaudará la próxima entrega de una saga en EE. UU.? Este proyecto lo estima **antes del estreno** combinando la previsión del primer fin de semana que publica la industria (*tracking*) con la forma en que cayeron, semana a semana, las películas anteriores de la saga y películas comparables estrenadas en la misma época del año.
 
-Cada saga es un proyecto propio dentro del repositorio, y un **dashboard en Streamlit** permite elegir saga, escenario, temporada de comparables y método.
+Cada saga es un proyecto propio dentro del repositorio, y un **[dashboard en Streamlit](https://prediccion-taquilla-sagas.streamlit.app/)** permite elegir saga, escenario, temporada de comparables y método.
 
 ![Dashboard](docs/dashboard.png)
 
