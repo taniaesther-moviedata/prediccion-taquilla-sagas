@@ -23,6 +23,45 @@ COLORES = {
 }
 GRUPOS = {"saga": "#257de0", "comparable": "#9c9c9c"}
 
+# Tema por defecto; cada saga puede cambiarlo con un bloque `tema:` en su config.yaml
+TEMA_DEFECTO = {
+    "primario": "#257de0",
+    "fondo": "#FFFFFF",
+    "fondo_lateral": "#F0F2F6",
+    "texto": "#31333F",
+    "fuente_titulos": "Source Sans 3",
+    "fuente_texto": "Source Sans 3",
+}
+
+
+def aplicar_tema(t):
+    """Inyecta el CSS del tema de la saga (colores y fuentes de Google Fonts)."""
+    tit, txt = t["fuente_titulos"], t["fuente_texto"]
+    url = ("https://fonts.googleapis.com/css2?family=" + tit.replace(" ", "+")
+           + "&family=" + txt.replace(" ", "+") + ":wght@400;700&display=swap")
+    st.markdown(f"""
+<style>
+@import url('{url}');
+.stApp {{ background-color: {t['fondo']}; color: {t['texto']}; font-family: '{txt}', sans-serif; }}
+.stApp p, .stApp li, .stApp label, .stApp td, .stApp th,
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"] {{ font-family: '{txt}', sans-serif; }}
+.stApp h1, .stApp h2, .stApp h3 {{ font-family: '{tit}', sans-serif; color: {t['primario']}; }}
+[data-testid="stHeader"] {{ background-color: {t['fondo']}; }}
+[data-testid="stSidebar"] {{ background-color: {t['fondo_lateral']}; }}
+[data-testid="stMetricValue"] {{ color: {t['primario']}; }}
+[data-testid="stMultiSelectTagsContainer"] [data-tag] {{ background-color: {t['primario']}; }}
+[data-testid="stRadioOption"][data-selected="true"] > div:nth-of-type(1) > div:first-child {{
+    background-color: {t['primario']}; border-color: {t['primario']}; }}
+</style>""", unsafe_allow_html=True)
+
+
+def estilo(chart, t):
+    """Aplica las fuentes y colores del tema a un gráfico de Altair."""
+    return (chart.configure(background="transparent", font=f"'{t['fuente_texto']}', sans-serif")
+                 .configure_title(font=f"'{t['fuente_titulos']}', sans-serif", color=t["primario"], fontSize=15)
+                 .configure_axis(labelColor=t["texto"], titleColor=t["texto"])
+                 .configure_legend(labelColor=t["texto"], titleColor=t["texto"]))
+
 
 def m(x):
     return f"{x / 1e6:,.0f} M$".replace(",", ".")
@@ -41,6 +80,7 @@ with st.sidebar:
     st.header("Filtros")
     saga = st.selectbox("Película", sagas, format_func=lambda s: nombres[s])
     cfg = datos.cargar_config(saga)
+    tema = {**TEMA_DEFECTO, **(cfg.get("tema") or {})}
     temporadas = list(TEMPORADAS)
     temporada = st.selectbox(
         "Temporada de las comparables", temporadas,
@@ -51,6 +91,9 @@ with st.sidebar:
     origen = st.radio("Paso de fin de semana a semana 1", ["comparables", "saga"],
                       index=0 if cfg["ratio_semana1"] == "comparables" else 1,
                       format_func={"comparables": "Mediana de las comparables", "saga": "Media de la saga"}.get)
+
+aplicar_tema(tema)
+GRUPOS["saga"] = tema["primario"]  # las curvas de la saga, con el color de la saga
 
 r = calcular(saga, temporada, origen)
 escenarios = list(r["previsiones"].escenario.unique())
@@ -130,8 +173,8 @@ acumulado = (
 st.markdown(" &nbsp;&nbsp; ".join(
     f'<span style="color:{COLORES[x]}; font-size:1.2em">●</span> {x}' for x in metodos), unsafe_allow_html=True)
 c1, c2 = st.columns(2)
-c1.altair_chart(semanal, width="stretch")
-c2.altair_chart(acumulado, width="stretch")
+c1.altair_chart(estilo(semanal, tema), width="stretch")
+c2.altair_chart(estilo(acumulado, tema), width="stretch")
 
 with st.expander("Ver la tabla de la previsión"):
     tabla = prev.pivot(index="semana", columns="metodo", values="prevision")[[x for x in metodos if x in prev.metodo.unique()]]
@@ -170,7 +213,7 @@ curvas = alt.Chart(hist).mark_line(strokeWidth=1.5, point=alt.OverlayMarkDef(siz
     tooltip=[alt.Tooltip("pelicula:N", title="Película"), alt.Tooltip("semana:Q", title="Semana"),
              alt.Tooltip("retencion:Q", title="Retención", format=".1%")],
 ).properties(height=380)
-st.altair_chart(curvas, width="stretch")
+st.altair_chart(estilo(curvas, tema), width="stretch")
 
 with st.expander("Proporción semana 1 / fin de semana de estreno"):
     st.dataframe(r["ratios"].style.format({"ratio": "{:.2f}"}), hide_index=True, width="stretch")

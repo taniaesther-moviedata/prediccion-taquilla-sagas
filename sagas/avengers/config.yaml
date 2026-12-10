@@ -26,3 +26,13 @@ semanas_reales: []
 notas: >-
   De Endgame solo se usan 9 semanas: en la décima se reestrenó con escenas extra.
   Dune: Part Three tiene la exclusiva de IMAX en su estreno.
+
+# Aspecto del dashboard cuando se elige esta saga (opcional; si falta, se usa el tema por defecto).
+# Fuentes: cualquier familia de Google Fonts (fonts.google.com), escrita tal cual aparece allí.
+tema:
+  primario: "#B3121B"        # títulos, botones, curvas de la saga
+  fondo: "#F4F6FA"
+  fondo_lateral: "#E1E6F0"
+  texto: "#14213D"
+  fuente_titulos: "Bebas Neue"
+  fuente_texto: "Roboto"

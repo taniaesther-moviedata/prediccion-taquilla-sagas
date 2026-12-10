@@ -32,3 +32,13 @@ semanas_reales: []
 notas: >-
   Comparte estreno con Avengers: Doomsday, pero tiene la exclusiva de las salas IMAX.
   Dune (2021) se estrenó en pandemia y a la vez en HBO Max.
+
+# Aspecto del dashboard cuando se elige esta saga (opcional; si falta, se usa el tema por defecto).
+# Fuentes: cualquier familia de Google Fonts (fonts.google.com), escrita tal cual aparece allí.
+tema:
+  primario: "#A35A1F"        # títulos, botones, curvas de la saga
+  fondo: "#F6EEDF"
+  fondo_lateral: "#EBDDC3"
+  texto: "#2B1D12"
+  fuente_titulos: "Syncopate"
+  fuente_texto: "Inter"
