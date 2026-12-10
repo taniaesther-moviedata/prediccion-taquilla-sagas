@@ -1,0 +1,28 @@
+# Configuración de la saga. Copia esta carpeta para crear una saga nueva.
+nombre: Avengers
+pelicula_nueva: "Avengers: Doomsday"
+fecha_estreno: 2026-12-18
+horizonte: 12
+
+peliculas_saga:
+  - "The Avengers (2012)"
+  - "Avengers: Age of Ultron (2015)"
+  - "Avengers: Infinity War (2018)"
+  - "Avengers: Endgame (2019)"
+excluir: []              # películas de la saga que quieras dejar fuera
+
+temporada_comparables: auto
+ratio_semana1: comparables
+
+escenarios:
+  Bajo: 270000000
+  Medio: 335000000
+  Alto: 400000000
+fuentes_escenarios: >-
+  NRG: 270 M$ o más (Deadline, noviembre de 2026). Box Office Pro: 370-400 M$ (Long Range Forecast).
+
+semanas_reales: []
+
+notas: >-
+  De Endgame solo se usan 9 semanas: en la décima se reestrenó con escenas extra.
+  Dune: Part Three tiene la exclusiva de IMAX en su estreno.

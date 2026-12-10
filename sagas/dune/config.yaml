@@ -1,0 +1,34 @@
+# Configuración de la saga. Copia esta carpeta para crear una saga nueva.
+nombre: Dune
+pelicula_nueva: "Dune: Part Three"
+fecha_estreno: 2026-12-18
+horizonte: 12            # semanas a prever
+
+# Películas anteriores de la saga (el nombre debe coincidir con datos/catalogo_peliculas.csv)
+peliculas_saga:
+  - "Dune (2021)"
+  - "Dune: Part Two (2024)"
+excluir: []              # películas de la saga que quieras dejar fuera
+
+# Temporada de las películas comparables: auto (según la fecha de estreno),
+# navidad, invierno, primavera, verano u otono
+temporada_comparables: auto
+
+# Cómo pasar del fin de semana de estreno a la semana 1 completa:
+# comparables (mediana de las comparables), saga (media de la saga) o un número (p. ej. 1.4)
+ratio_semana1: comparables
+
+# Fin de semana de estreno previsto (viernes-domingo, dólares). El del medio es el escenario central.
+escenarios:
+  Bajo: 75000000
+  Medio: 87500000
+  Alto: 100000000
+fuentes_escenarios: >-
+  NRG: 75-80 M$ (Deadline, noviembre de 2026). Box Office Pro: 85-100 M$ (Long Range Forecast).
+
+# Fase 2: recaudación semanal real tras el estreno (dólares, semanas viernes-jueves)
+semanas_reales: []
+
+notas: >-
+  Comparte estreno con Avengers: Doomsday, pero tiene la exclusiva de las salas IMAX.
+  Dune (2021) se estrenó en pandemia y a la vez en HBO Max.
